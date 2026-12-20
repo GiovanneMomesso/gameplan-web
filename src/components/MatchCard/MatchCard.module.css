@@ -207,9 +207,9 @@
     background: linear-gradient(90deg, rgba(40, 167, 69, 0.08) 0%, var(--glass-background) 15%);
 }
 
-.participantRefused {
-    border-left: 3px solid #dc3545;
-    background: linear-gradient(90deg, rgba(220, 53, 69, 0.08) 0%, var(--glass-background) 15%);
+.participantWaitlisted {
+    border-left: 3px solid #3b82f6;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, var(--glass-background) 15%);
 }
 
 .removeParticipantButton {

@@ -11,7 +11,7 @@ export enum ProfileType {
 export enum ParticipantStatus {
     PENDING = 'PENDING',
     APPROVED = 'APPROVED',
-    REFUSED = 'REFUSED',
+    WAITLIST = 'WAITLIST',
 }
 
 export interface UserSummary {

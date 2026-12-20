@@ -56,15 +56,11 @@ cd gameplan-web
 npm install
 ```
 
-3. Create a `.env` file (or copy from `.env.example`):
-```bash
-cp .env.example .env
-```
+### API environments
 
-4. Update the `.env` file with your API base URL:
-```
-VITE_API_BASE_URL=http://localhost:8080
-```
+Copy `.env.example` to `.env.development` and configure the local API URL (`http://localhost:8080`). Create `.env.production` with `VITE_API_BASE_URL` set to the live Cloud Run URL. Both environment files are ignored by Git.
+
+Use `npm run dev` for a local backend or `npm run dev -- --mode production` to test against the live API. `npm run build` uses the production URL. CI can supply `VITE_API_BASE_URL` as a GitHub Actions variable at build time.
 
 ### Development
 

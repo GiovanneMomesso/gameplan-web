@@ -41,6 +41,7 @@ export interface MatchSummary {
     location: string;
     address: string;
     pricePerMember: number;
+    maxParticipants: number;
     participants: UserSummary[];
     sportType?: 'VOLLEYBALL' | 'BASKETBALL' | null;
     availablePositions?: Record<string, number>;

@@ -21,17 +21,17 @@ const ParticipantStatusBadge: React.FC<ParticipantStatusBadgeProps> = ({ status 
                     label: 'Approved',
                     icon: '✓',
                 };
-            case ParticipantStatus.REFUSED:
+            case ParticipantStatus.WAITLIST:
                 return {
-                    className: styles.refused,
-                    label: 'Refused',
-                    icon: '✗',
+                    className: styles.waitlist,
+                    label: 'Waitlist',
+                    icon: '⏳',
                 };
             default:
                 return {
-                    className: styles.approved,
-                    label: 'Approved',
-                    icon: '✓',
+                    className: styles.pending,
+                    label: 'Unknown',
+                    icon: '?',
                 };
         }
     };

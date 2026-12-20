@@ -282,12 +282,12 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, groupId, groupName, isAdmi
 
         const isPending = participant.status === ParticipantStatus.PENDING;
         const isApproved = participant.status === ParticipantStatus.APPROVED;
-        const isRefused = participant.status === ParticipantStatus.REFUSED;
+        const isWaitlisted = participant.status === ParticipantStatus.WAITLIST;
 
         // Determine status-specific CSS class
         const statusClass = isPending ? styles.participantPending
             : isApproved ? styles.participantApproved
-                : isRefused ? styles.participantRefused
+                : isWaitlisted ? styles.participantWaitlisted
                     : '';
 
         return (
@@ -321,7 +321,7 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, groupId, groupName, isAdmi
                 {participant.status && (
                     <ParticipantStatusBadge status={participant.status} />
                 )}
-                {isAdmin && pId && isPending && (
+                {isAdmin && pId && (isPending || isWaitlisted) && (
                     <div className={styles.participantActions}>
                         <button
                             className={`${styles.iconButton} ${styles.iconButtonApprove}`}
@@ -332,15 +332,17 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, groupId, groupName, isAdmi
                         >
                             ✓
                         </button>
-                        <button
-                            className={`${styles.iconButton} ${styles.iconButtonReject}`}
-                            onClick={() => handleRejectParticipantClick(pId, participant.name)}
+                        {isPending && (
+                            <button
+                                className={`${styles.iconButton} ${styles.iconButtonReject}`}
+                                onClick={() => handleRejectParticipantClick(pId, participant.name)}
                             aria-label="Reject participant"
                             title="Reject participant"
                             disabled={rejectParticipant.isPending}
                         >
                             ✗
                         </button>
+                        )}
                     </div>
                 )}
                 {isAdmin && pId && !isPending && (
@@ -512,6 +514,7 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, groupId, groupName, isAdmi
                             <span className={styles.participantsSubStats}>
                                 • {match.participants.filter(p => p.status === ParticipantStatus.APPROVED).length} Approved
                                 • {match.participants.filter(p => p.status === ParticipantStatus.PENDING).length} Pending
+                                • {match.participants.filter(p => p.status === ParticipantStatus.WAITLIST).length} Waitlist
                             </span>
                         </p>
                         {isAdmin && (
@@ -590,7 +593,7 @@ const MatchCard: React.FC<MatchCardProps> = ({ match, groupId, groupName, isAdmi
                     location: match.location,
                     address: match.address,
                     pricePerMember: match.pricePerMember,
-                    maxParticipants: 24, // Assuming a default or somehow getting it, match summary doesn't have maxParticipants usually? Let's check model.
+                    maxParticipants: match.maxParticipants,
                     enablePositions: match.enablePositions,
                     sportType: match.sportType,
                     availablePositions: match.availablePositions,

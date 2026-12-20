@@ -3,7 +3,7 @@
  */
 
 export const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || 'http://192.168.1.143:8080';
+    import.meta.env.VITE_API_BASE_URL;
 
 export const API_CONFIG = {
     timeout: 30000,
